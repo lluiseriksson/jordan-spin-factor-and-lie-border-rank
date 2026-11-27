@@ -1,0 +1,27 @@
+{
+  "certificate": "cert06_commutative_strassen_kernel_identity",
+  "status": "VERIFIED",
+  "theorem": "Theorem 2(a)",
+  "verified_dimensions": [
+    {
+      "comm_times_A_is_zero": true,
+      "dim": 3,
+      "n": 2
+    },
+    {
+      "comm_times_A_is_zero": true,
+      "dim": 6,
+      "n": 3
+    },
+    {
+      "comm_times_A_is_zero": true,
+      "dim": 10,
+      "n": 4
+    },
+    {
+      "comm_times_A_is_zero": true,
+      "dim": 15,
+      "n": 5
+    }
+  ]
+}

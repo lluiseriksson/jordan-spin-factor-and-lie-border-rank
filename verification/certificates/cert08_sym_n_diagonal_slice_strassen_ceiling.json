@@ -1,0 +1,49 @@
+{
+  "certificate": "cert08_sym_n_diagonal_slice_strassen_ceiling",
+  "status": "VERIFIED",
+  "theorem": "Theorem 2(b)",
+  "verified_dimensions": [
+    {
+      "diag_slice_comm_rank": 2,
+      "dim": 3,
+      "n": 2,
+      "strassen_border_rank_lb": 4,
+      "universal_max_even_ceiling": 2
+    },
+    {
+      "diag_slice_comm_rank": 4,
+      "dim": 6,
+      "n": 3,
+      "strassen_border_rank_lb": 8,
+      "universal_max_even_ceiling": 4
+    },
+    {
+      "diag_slice_comm_rank": 8,
+      "dim": 10,
+      "n": 4,
+      "strassen_border_rank_lb": 14,
+      "universal_max_even_ceiling": 8
+    },
+    {
+      "diag_slice_comm_rank": 14,
+      "dim": 15,
+      "n": 5,
+      "strassen_border_rank_lb": 22,
+      "universal_max_even_ceiling": 14
+    },
+    {
+      "diag_slice_comm_rank": 20,
+      "dim": 21,
+      "n": 6,
+      "strassen_border_rank_lb": 31,
+      "universal_max_even_ceiling": 20
+    },
+    {
+      "diag_slice_comm_rank": 26,
+      "dim": 28,
+      "n": 7,
+      "strassen_border_rank_lb": 41,
+      "universal_max_even_ceiling": 26
+    }
+  ]
+}

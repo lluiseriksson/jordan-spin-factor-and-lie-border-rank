@@ -1,0 +1,36 @@
+{
+  "certificate": "cert13_so5_koszul_p1_p2_escalation",
+  "dim": 10,
+  "koszul_p1_two_primes": {
+    "border_rank_lower_bound": 12,
+    "exact_rank_mod_p1": 100,
+    "exact_rank_mod_p2": 100,
+    "matrix_shape": [
+      450,
+      100
+    ],
+    "p_deg": 1,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 9
+  },
+  "koszul_p2_two_primes": {
+    "border_rank_lower_bound": 13,
+    "exact_rank_mod_p1": 449,
+    "exact_rank_mod_p2": 449,
+    "matrix_shape": [
+      1200,
+      450
+    ],
+    "p_deg": 2,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 36
+  },
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(c)"
+}

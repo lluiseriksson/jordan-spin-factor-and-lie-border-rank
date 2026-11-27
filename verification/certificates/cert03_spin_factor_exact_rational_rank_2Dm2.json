@@ -1,0 +1,115 @@
+{
+  "certificate": "cert03_spin_factor_exact_rational_rank_2Dm2",
+  "status": "VERIFIED",
+  "theorem": "Theorem 1(b,c)",
+  "verified_algorithms": [
+    {
+      "D": 3,
+      "alphas": [
+        "3/5",
+        "4/5"
+      ],
+      "border_rank": 4,
+      "exact_gap": 0,
+      "product_count": 4
+    },
+    {
+      "D": 4,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "16/25"
+      ],
+      "border_rank": 5,
+      "exact_gap": 1,
+      "product_count": 6
+    },
+    {
+      "D": 5,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "64/125"
+      ],
+      "border_rank": 6,
+      "exact_gap": 2,
+      "product_count": 8
+    },
+    {
+      "D": 6,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "192/625",
+        "256/625"
+      ],
+      "border_rank": 7,
+      "exact_gap": 3,
+      "product_count": 10
+    },
+    {
+      "D": 7,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "192/625",
+        "768/3125",
+        "1024/3125"
+      ],
+      "border_rank": 8,
+      "exact_gap": 4,
+      "product_count": 12
+    },
+    {
+      "D": 8,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "192/625",
+        "768/3125",
+        "3072/15625",
+        "4096/15625"
+      ],
+      "border_rank": 9,
+      "exact_gap": 5,
+      "product_count": 14
+    },
+    {
+      "D": 9,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "192/625",
+        "768/3125",
+        "3072/15625",
+        "12288/78125",
+        "16384/78125"
+      ],
+      "border_rank": 10,
+      "exact_gap": 6,
+      "product_count": 16
+    },
+    {
+      "D": 10,
+      "alphas": [
+        "3/5",
+        "12/25",
+        "48/125",
+        "192/625",
+        "768/3125",
+        "3072/15625",
+        "12288/78125",
+        "49152/390625",
+        "65536/390625"
+      ],
+      "border_rank": 11,
+      "exact_gap": 7,
+      "product_count": 18
+    }
+  ]
+}

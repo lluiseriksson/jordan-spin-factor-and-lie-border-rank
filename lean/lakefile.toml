@@ -1,0 +1,7 @@
+name = "JordanSpinFactorLieBorderRank"
+version = "0.1.0"
+defaultTargets = ["JordanSpinFactorLieBorderRank"]
+
+[[lean_lib]]
+name = "JordanSpinFactorLieBorderRank"
+roots = ["JordanSpinFactorLieBorderRank"]

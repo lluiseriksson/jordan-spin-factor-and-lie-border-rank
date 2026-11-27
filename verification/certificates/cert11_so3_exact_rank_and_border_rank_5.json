@@ -1,0 +1,18 @@
+{
+  "certificate": "cert11_so3_exact_rank_and_border_rank_5",
+  "exact_border_rank": 5,
+  "exact_rational_rank": 5,
+  "explicit_5product_pairs_verified": 25,
+  "koszul_p1_exact_Q": {
+    "border_rank_lower_bound": 5,
+    "exact_rank_Q": 9,
+    "matrix_shape": [
+      9,
+      9
+    ],
+    "p_deg": 1,
+    "rank1_divisor": 2
+  },
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(b)"
+}

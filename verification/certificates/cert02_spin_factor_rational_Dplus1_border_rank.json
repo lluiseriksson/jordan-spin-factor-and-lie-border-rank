@@ -1,0 +1,121 @@
+{
+  "certificate": "cert02_spin_factor_rational_Dplus1_border_rank",
+  "status": "VERIFIED",
+  "theorem": "Theorem 1(a)",
+  "verified_degenerations": [
+    {
+      "D": 3,
+      "cube_count": 4,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-7091/299"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-700091/29999"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-70000091/2999999"
+        }
+      ],
+      "target_val": "158"
+    },
+    {
+      "D": 4,
+      "cube_count": 5,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-28872/133"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-2880072/13333"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-288000072/1333333"
+        }
+      ],
+      "target_val": "308"
+    },
+    {
+      "D": 5,
+      "cube_count": 6,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-367632/499"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-36720432/49999"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-3672000432/4999999"
+        }
+      ],
+      "target_val": "524"
+    },
+    {
+      "D": 6,
+      "cube_count": 7,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-1098275/599"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-109750775/59999"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-10975000775/5999999"
+        }
+      ],
+      "target_val": "818"
+    },
+    {
+      "D": 7,
+      "cube_count": 8,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-898029/233"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-89760429/23333"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-8976000429/2333333"
+        }
+      ],
+      "target_val": "1202"
+    },
+    {
+      "D": 8,
+      "cube_count": 9,
+      "remainder_checks": [
+        {
+          "eps": "1/10",
+          "exact_remainder_ratio_over_eps": "-5798016/799"
+        },
+        {
+          "eps": "1/100",
+          "exact_remainder_ratio_over_eps": "-579602016/79999"
+        },
+        {
+          "eps": "1/1000",
+          "exact_remainder_ratio_over_eps": "-8280000288/1142857"
+        }
+      ],
+      "target_val": "1688"
+    }
+  ]
+}

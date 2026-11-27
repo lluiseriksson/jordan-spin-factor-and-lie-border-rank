@@ -1,0 +1,51 @@
+{
+  "certificate": "cert14_sl3_koszul_three_tier_staircase",
+  "dim": 8,
+  "koszul_p1_two_primes": {
+    "border_rank_lower_bound": 10,
+    "exact_rank_mod_p1": 64,
+    "exact_rank_mod_p2": 64,
+    "matrix_shape": [
+      224,
+      64
+    ],
+    "p_deg": 1,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 7
+  },
+  "koszul_p2_two_primes": {
+    "border_rank_lower_bound": 11,
+    "exact_rank_mod_p1": 223,
+    "exact_rank_mod_p2": 223,
+    "matrix_shape": [
+      448,
+      224
+    ],
+    "p_deg": 2,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 21
+  },
+  "koszul_p3_two_primes": {
+    "border_rank_lower_bound": 13,
+    "exact_rank_mod_p1": 440,
+    "exact_rank_mod_p2": 440,
+    "matrix_shape": [
+      560,
+      448
+    ],
+    "p_deg": 3,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 35
+  },
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(c)"
+}

@@ -1,0 +1,28 @@
+{
+  "certificate": "cert05_spin_factor_koszul_p2_saturation",
+  "saturation_checks": [
+    {
+      "D": 4,
+      "divisor": 3,
+      "exact_rank": 15,
+      "p_deg": 2,
+      "ratio_exact": 5
+    },
+    {
+      "D": 5,
+      "divisor": 6,
+      "exact_rank": 36,
+      "p_deg": 2,
+      "ratio_exact": 6
+    },
+    {
+      "D": 6,
+      "divisor": 10,
+      "exact_rank": 70,
+      "p_deg": 2,
+      "ratio_exact": 7
+    }
+  ],
+  "status": "VERIFIED",
+  "theorem": "Theorem 1(a)"
+}

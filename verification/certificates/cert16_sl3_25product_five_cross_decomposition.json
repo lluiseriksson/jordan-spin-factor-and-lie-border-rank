@@ -1,0 +1,26 @@
+{
+  "certificate": "cert16_sl3_25product_five_cross_decomposition",
+  "n3_symmetrization_summary": {
+    "M_3_dim9": {
+      "koszul_lb": 15,
+      "laderman_ub": 23
+    },
+    "Sym_3_dim6": {
+      "koszul_p2_lb": 9,
+      "rational_waring_ub": 14,
+      "strassen_ceiling": 8
+    },
+    "sl_3_dim8": {
+      "koszul_p3_lb": 13,
+      "rational_5cross_ub": 25
+    },
+    "so_3_dim3": {
+      "exact_integer_ub": 5,
+      "koszul_p1_lb": 5
+    }
+  },
+  "sl3_decomposition": "3 sl_2 triples (15) + 2 root cross-products (10) = 25 exact rational products",
+  "sl3_pairs_verified": 15,
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(c) Upper Bound & Comparison"
+}

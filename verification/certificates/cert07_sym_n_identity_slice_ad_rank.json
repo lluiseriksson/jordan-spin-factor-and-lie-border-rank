@@ -1,0 +1,49 @@
+{
+  "certificate": "cert07_sym_n_identity_slice_ad_rank",
+  "status": "VERIFIED",
+  "theorem": "Theorem 2(b)",
+  "verified_dimensions": [
+    {
+      "dim": 3,
+      "identity_slice_comm_rank": 2,
+      "n": 2,
+      "strassen_lb_identity_slice": 4,
+      "theoretical_dim_minus_ceil_n_2": 2
+    },
+    {
+      "dim": 6,
+      "identity_slice_comm_rank": 4,
+      "n": 3,
+      "strassen_lb_identity_slice": 8,
+      "theoretical_dim_minus_ceil_n_2": 4
+    },
+    {
+      "dim": 10,
+      "identity_slice_comm_rank": 8,
+      "n": 4,
+      "strassen_lb_identity_slice": 14,
+      "theoretical_dim_minus_ceil_n_2": 8
+    },
+    {
+      "dim": 15,
+      "identity_slice_comm_rank": 12,
+      "n": 5,
+      "strassen_lb_identity_slice": 21,
+      "theoretical_dim_minus_ceil_n_2": 12
+    },
+    {
+      "dim": 21,
+      "identity_slice_comm_rank": 18,
+      "n": 6,
+      "strassen_lb_identity_slice": 30,
+      "theoretical_dim_minus_ceil_n_2": 18
+    },
+    {
+      "dim": 28,
+      "identity_slice_comm_rank": 24,
+      "n": 7,
+      "strassen_lb_identity_slice": 40,
+      "theoretical_dim_minus_ceil_n_2": 24
+    }
+  ]
+}

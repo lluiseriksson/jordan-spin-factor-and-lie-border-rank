@@ -1,0 +1,41 @@
+{
+  "certificate": "cert09_sym3_koszul_p2_breaks_strassen",
+  "koszul_p1_exact_Q": {
+    "border_rank_lower_bound": 7,
+    "exact_rank_Q": 35,
+    "matrix_shape": [
+      90,
+      36
+    ],
+    "p_deg": 1,
+    "rank1_divisor": 5
+  },
+  "koszul_p2_exact_Q": {
+    "border_rank_lower_bound": 9,
+    "exact_rank_Q": 84,
+    "matrix_shape": [
+      120,
+      90
+    ],
+    "p_deg": 2,
+    "rank1_divisor": 10
+  },
+  "koszul_p2_two_primes": {
+    "border_rank_lower_bound": 9,
+    "exact_rank_mod_p1": 84,
+    "exact_rank_mod_p2": 84,
+    "matrix_shape": [
+      120,
+      90
+    ],
+    "p_deg": 2,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 10
+  },
+  "status": "VERIFIED",
+  "strassen_universal_ceiling": 8,
+  "theorem": "Theorem 2(c)"
+}

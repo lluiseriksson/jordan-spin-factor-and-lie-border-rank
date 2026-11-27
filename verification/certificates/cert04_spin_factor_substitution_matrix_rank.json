@@ -1,0 +1,79 @@
+{
+  "certificate": "cert04_spin_factor_substitution_matrix_rank",
+  "status": "VERIFIED",
+  "substitution_checks": [
+    {
+      "D": 3,
+      "case": "unit_norm",
+      "implied_rank_lb": 4,
+      "rank_M_1_c": 2
+    },
+    {
+      "D": 3,
+      "case": "generic",
+      "implied_rank_lb": 5,
+      "rank_M_1_c": 3
+    },
+    {
+      "D": 4,
+      "case": "unit_norm",
+      "implied_rank_lb": 6,
+      "rank_M_1_c": 3
+    },
+    {
+      "D": 4,
+      "case": "generic",
+      "implied_rank_lb": 7,
+      "rank_M_1_c": 4
+    },
+    {
+      "D": 5,
+      "case": "unit_norm",
+      "implied_rank_lb": 8,
+      "rank_M_1_c": 4
+    },
+    {
+      "D": 5,
+      "case": "generic",
+      "implied_rank_lb": 9,
+      "rank_M_1_c": 5
+    },
+    {
+      "D": 6,
+      "case": "unit_norm",
+      "implied_rank_lb": 10,
+      "rank_M_1_c": 5
+    },
+    {
+      "D": 6,
+      "case": "generic",
+      "implied_rank_lb": 11,
+      "rank_M_1_c": 6
+    },
+    {
+      "D": 7,
+      "case": "unit_norm",
+      "implied_rank_lb": 12,
+      "rank_M_1_c": 6
+    },
+    {
+      "D": 7,
+      "case": "generic",
+      "implied_rank_lb": 13,
+      "rank_M_1_c": 7
+    },
+    {
+      "D": 8,
+      "case": "unit_norm",
+      "implied_rank_lb": 14,
+      "rank_M_1_c": 7
+    },
+    {
+      "D": 8,
+      "case": "generic",
+      "implied_rank_lb": 15,
+      "rank_M_1_c": 8
+    }
+  ],
+  "theorem": "Theorem 1(b)"
+}

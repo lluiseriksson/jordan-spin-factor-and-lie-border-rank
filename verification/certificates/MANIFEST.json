@@ -1,0 +1,73 @@
+{
+  "author": "Lluis Eriksson",
+  "certificate_count": 16,
+  "certificates": [
+    {
+      "file": "cert01_spin_factor_koszul_p1_exact_rank.json",
+      "sha256": "e623adf95fb2f55ac15d129214d91ea10373ddf1130443288fbc2aa8a5e085e4"
+    },
+    {
+      "file": "cert02_spin_factor_rational_Dplus1_border_rank.json",
+      "sha256": "e3ee9c267d1f375e271ce7c43a5473d885e2700c3e4bc9435b2e26168780629c"
+    },
+    {
+      "file": "cert03_spin_factor_exact_rational_rank_2Dm2.json",
+      "sha256": "3178c61ebeafea0e481328b319a52766b4b83cb0475393574e3eedd2a2795859"
+    },
+    {
+      "file": "cert04_spin_factor_substitution_matrix_rank.json",
+      "sha256": "778be970c9f8a22aa6240ab634786af7337a484b41ced9df7f82fe9a551a73f9"
+    },
+    {
+      "file": "cert05_spin_factor_koszul_p2_saturation.json",
+      "sha256": "95a105c30e912693e1dfb28d81908ca22369b1dad423f0979a0521677d934947"
+    },
+    {
+      "file": "cert06_commutative_strassen_kernel_identity.json",
+      "sha256": "ffdb58619a0aa6950d229f4263e8f99a21be060e88fa0c4e5f186072cbbb641f"
+    },
+    {
+      "file": "cert07_sym_n_identity_slice_ad_rank.json",
+      "sha256": "9f4601ec2c41bad73d3d46ab33dd279e0ea62867c0a746ef6fad3d5c02a520df"
+    },
+    {
+      "file": "cert08_sym_n_diagonal_slice_strassen_ceiling.json",
+      "sha256": "93860b00e6fb21b78bae428e6164acf0a4cc1658cd61d8c9783c88fc62ca667e"
+    },
+    {
+      "file": "cert09_sym3_koszul_p2_breaks_strassen.json",
+      "sha256": "89cc310d16e44879fbe871f8476396a0125adfe6e4b1b315e94b8c87111ceb4a"
+    },
+    {
+      "file": "cert10_sym3_exact_14cube_rational_waring.json",
+      "sha256": "720a949cd0f8fdbfda1f4151827a50b9a80f320ed73a35a671dd3f2793cf9aca"
+    },
+    {
+      "file": "cert11_so3_exact_rank_and_border_rank_5.json",
+      "sha256": "92e149e7bfeeeb7ab34e2e55b3666427f99cff89d2ce37173f1acfe71f81ee01"
+    },
+    {
+      "file": "cert12_so4_koszul_and_exact_rank10_decomposition.json",
+      "sha256": "289574506c0bddc3df94e479370c74709ec6c551af4e7825ea56739f1afc5886"
+    },
+    {
+      "file": "cert13_so5_koszul_p1_p2_escalation.json",
+      "sha256": "fc6989748945f0e92a012f74fd78068531786ec4f70e7f3ce6169a5b83fad244"
+    },
+    {
+      "file": "cert14_sl3_koszul_three_tier_staircase.json",
+      "sha256": "73c8486a8649ddf0a35dfaa77160d50988ab53dd52b762af650edab5e9772716"
+    },
+    {
+      "file": "cert15_lie_universal_strassen_blindness.json",
+      "sha256": "96ad2bff38e2dada66954221382849b570082e1a00e8779d0e09d9a09aae93af"
+    },
+    {
+      "file": "cert16_sl3_25product_five_cross_decomposition.json",
+      "sha256": "acf7cd4441025d643f7f17b8bdbf02386ab2cf82cf9572bc0ab5b3108c157b0f"
+    }
+  ],
+  "paper": "paper122-jordan-spin-factor-and-lie-border-rank",
+  "standard": "AIRR-FOUNDER-1.0",
+  "zero_float_policy": "pure int and Fraction stdlib only"
+}

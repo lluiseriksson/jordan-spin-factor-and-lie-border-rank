@@ -1,0 +1,31 @@
+{
+  "certificate": "cert15_lie_universal_strassen_blindness",
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(a)",
+  "verified_algebras": [
+    {
+      "algebra": "so_3",
+      "dim": 3,
+      "generic_ad_X_rank": 2,
+      "max_nullity_ge": 1
+    },
+    {
+      "algebra": "so_4",
+      "dim": 6,
+      "generic_ad_X_rank": 4,
+      "max_nullity_ge": 2
+    },
+    {
+      "algebra": "so_5",
+      "dim": 10,
+      "generic_ad_X_rank": 8,
+      "max_nullity_ge": 2
+    },
+    {
+      "algebra": "sl_3",
+      "dim": 8,
+      "generic_ad_X_rank": 6,
+      "max_nullity_ge": 2
+    }
+  ]
+}

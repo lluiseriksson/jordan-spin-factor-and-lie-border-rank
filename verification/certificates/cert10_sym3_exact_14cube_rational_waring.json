@@ -1,0 +1,7 @@
+{
+  "certificate": "cert10_sym3_exact_14cube_rational_waring",
+  "cube_count": 14,
+  "rational_matrices_verified": 20,
+  "status": "VERIFIED",
+  "theorem": "Theorem 2(c)"
+}

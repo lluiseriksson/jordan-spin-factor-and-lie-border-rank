@@ -1,0 +1,37 @@
+{
+  "certificate": "cert01_spin_factor_koszul_p1_exact_rank",
+  "status": "VERIFIED",
+  "theorem": "Theorem 1(a)",
+  "verified_dimensions": [
+    {
+      "D": 3,
+      "border_rank_lb": 4,
+      "divisor": 2,
+      "koszul_p1_rank": 8
+    },
+    {
+      "D": 4,
+      "border_rank_lb": 5,
+      "divisor": 3,
+      "koszul_p1_rank": 15
+    },
+    {
+      "D": 5,
+      "border_rank_lb": 6,
+      "divisor": 4,
+      "koszul_p1_rank": 24
+    },
+    {
+      "D": 6,
+      "border_rank_lb": 7,
+      "divisor": 5,
+      "koszul_p1_rank": 35
+    },
+    {
+      "D": 7,
+      "border_rank_lb": 8,
+      "divisor": 6,
+      "koszul_p1_rank": 48
+    }
+  ]
+}

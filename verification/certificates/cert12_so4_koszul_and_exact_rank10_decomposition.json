@@ -1,0 +1,33 @@
+{
+  "border_rank_lower_bound": 8,
+  "certificate": "cert12_so4_koszul_and_exact_rank10_decomposition",
+  "exact_rational_rank_upper_bound": 10,
+  "explicit_10product_pairs_verified": 10,
+  "koszul_p1_exact_Q": {
+    "border_rank_lower_bound": 8,
+    "exact_rank_Q": 36,
+    "matrix_shape": [
+      90,
+      36
+    ],
+    "p_deg": 1,
+    "rank1_divisor": 5
+  },
+  "koszul_p2_two_primes": {
+    "border_rank_lower_bound": 8,
+    "exact_rank_mod_p1": 78,
+    "exact_rank_mod_p2": 78,
+    "matrix_shape": [
+      120,
+      90
+    ],
+    "p_deg": 2,
+    "primes": [
+      1000003,
+      1000033
+    ],
+    "rank1_divisor": 10
+  },
+  "status": "VERIFIED",
+  "theorem": "Theorem 3(c)"
+}

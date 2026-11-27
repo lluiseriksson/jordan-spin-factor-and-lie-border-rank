@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\slg}{\mathfrak{sl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\bR}{\underline{R}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Exact Border-Rank and Rank Separations for Spin-Factor Jordan Algebras, Matrix Jordan Algebras, and Classical Lie Algebras via Koszul Flattenings and Diagonal-Slice Strassen Commutators}}
+\author{Lluis Eriksson\thanks{Independent Researcher. Lean~4.36.0 proofs, verification scripts, and certificates are archived at \texttt{github.com/lluiseriksson/jordan-spin-factor-and-lie-border-rank}.}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine exact multiplicative border-rank and tensor-rank separations across three canonical families of non-associative algebras: spin-factor Jordan algebras $J_D$, matrix Jordan algebras $\Sym_n$, and classical Lie algebras $\so_n$ and $\slg_3$.
+
+First (Theorem~\ref{thm:spin-factor}), we completely resolve the spin-factor Jordan algebra $J_D$ for \emph{every} dimension $D \ge 3$. We prove that its exact border rank satisfies $\bR_{\C}(J_D) = \bR_{\Q}(J_D) = D + 1$, matching the exact Koszul $p=1$ flattening rank $D^2 - 1$ via an explicit \emph{purely rational} $(D+1)$-cube symmetric degeneration over $\Q(\varepsilon)$ requiring zero irrational roots. In sharp contrast, we prove that its exact tensor rank over $\Q$, $\R$, and $\C$ is $R_{\Q}(J_D) = R_{\R}(J_D) = R_{\C}(J_D) = 2D - 2$, combining a five-line substitution lower bound with an explicit symmetric $(2D-2)$-product rational algorithm built by recursive Pythagorean splitting $(\frac{3}{5}, \frac{4}{5})$. This yields an unbounded exact separation $R_{\Q}(J_D) - \bR_{\C}(J_D) = D - 3 \to \infty$ and exact ratio $R_{\Q}(J_D)/\bR_{\C}(J_D) = 2 - \frac{4}{D+1} \to 2$.
+
+Second (Theorem~\ref{thm:sym-n}), for any $d$-dimensional commutative algebra over a field $\K$ ($\operatorname{char}\K \neq 2$, in particular $\R$ and $\C$) equipped with a non-degenerate symmetric invariant bilinear form, we prove the universal kernel identity $[L_A^{-1}L_B, L_A^{-1}L_C](A) = 0$ and skew-symmetry of $L_A[L_A^{-1}L_B, L_A^{-1}L_C] = L_B L_A^{-1} L_C - L_C L_A^{-1} L_B$ for \emph{every} invertible slice $L_A$. This unconditionally caps Strassen's commutator rank at $d - 1$ ($d$ odd) and $d - 2$ ($d$ even), and caps Strassen's border-rank lower bound at $\frac{3}{2}d - \frac{1}{2}$ ($d$ odd) and $\frac{3}{2}d - 1$ ($d$ even). On $\Sym_n$ ($d = \binom{n+1}{2}$), the identity slice $A = I_n$ reduces to $\frac{1}{4}\ad_{[B,C]}$ of rank at most $d - \lceil n/2 \rceil$, whereas breaking symmetry with $A = \diag(1, \dots, n)$ attains the universal Strassen ceiling for all $n \in \{2,\dots,7\}$ ($\bR_{\C}(\Sym_n) \ge 4, 8, 14, 22, 31, 41$). At $\Sym_3$ ($d = 6$, Strassen ceiling $8$), an exact $\Q$-rank Koszul $p = 2$ flattening certificate ($\rank = 84$, divisor $\binom{5}{2} = 10$) breaks Strassen's wall to prove $\bR_{\C}(\Sym_3) \ge 9$, paired with an explicit $14$-cube rational Waring identity for $\tr(X^3)$.
+
+Third (Theorem~\ref{thm:lie}), while every Lie algebra slice $\ad_X$ is singular ($\ad_X(X) = 0$) and thus universally invisible to Strassen's equations, exact multi-degree Koszul flattenings establish the sharp identity $\bR_{\C}(\so_3) = R_{\Q}(\so_3) = 5$ (via a $\{0,\pm 1\}$ five-product cross-product algorithm), $\bR_{\C}(\so_4) \ge 8$ with $R_{\Q}(\so_4) \le 10$ via $\so_4 \cong \so_3 \oplus \so_3$, $\bR_{\C}(\so_5) \ge 13$ ($449/36$ at $p=2$, improving $p=1$'s $12$), and a three-tier escalation on $\slg_3$: $10$ ($p=1$) $\to 11$ ($p=2$) $\to 13$ ($440/35$ at $p=3$), paired with a $25$-product rational decomposition into three $\slg_2$ triples and two root cross-products. All core identities are formally verified in Lean~4.36.0 ($20$ constructive theorems, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}) alongside $16$ zero-float SHA-256 certificates and $56$ adversarial pytest checks.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Determining the multiplicative tensor rank $R_{\K}(\mathcal{A})$ and border rank $\bR_{\K}(\mathcal{A})$ of structure tensors of finite-dimensional algebras $\mathcal{A}$ is a central problem of algebraic complexity theory~\cite{BCS1997,Landsberg2012}. Whereas associative matrix multiplication $M_n$ has been studied intensively since Strassen~\cite{Strassen1969,Strassen1983} and Landsberg--Ottaviani~\cite{LandsbergOttaviani2013}, the exact bilinear complexity of \emph{non-associative} classical algebras---Jordan algebras and Lie algebras---exhibits remarkably rich phenomena: exact separations between rank and border rank, sharp algebraic ceilings on Strassen's commutator equations, and complete blindness of Strassen's method on antisymmetric brackets.
+
+Recall that for a $d$-dimensional algebra $(\mathcal{A}, \circ)$ over a field $\K$ with structure tensor $T_{\mathcal{A}} \in \mathcal{A}^* \otimes \mathcal{A}^* \otimes \mathcal{A}$, the \emph{tensor rank} $R_{\K}(\mathcal{A})$ is the minimum $r$ such that $T_{\mathcal{A}} = \sum_{s=1}^r u_s \otimes v_s \otimes w_s$, and the \emph{border rank} $\bR_{\K}(\mathcal{A})$ is the minimum $r$ such that $T_{\mathcal{A}}$ lies in the Zariski closure of the set of tensors of rank $\le r$ (equivalently, $T_{\mathcal{A}} = \lim_{\varepsilon \to 0} T_\varepsilon$ with $R_{\K(\varepsilon)}(T_\varepsilon) \le r$). Two fundamental polynomial-equation methods give lower bounds on $\bR_{\C}(\mathcal{A})$:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Strassen's commutator equations~\cite{Strassen1983}:} If $L_A : \mathcal{A} \to \mathcal{A}$ ($L_A(Y) = A \circ Y$) is invertible, then for any $B, C \in \mathcal{A}$,
+\begin{equation}
+\label{eq:strassen}
+\bR_{\C}(\mathcal{A}) \ge d + \left\lceil \frac{1}{2} \rank\bigl([L_A^{-1}L_B,\, L_A^{-1}L_C]\bigr) \right\rceil.
+\end{equation}
+\item \textbf{Landsberg--Ottaviani Koszul flattenings~\cite{LandsbergOttaviani2013}:} For each exterior degree $1 \le p \le d - 2$, the linear map $K_p(T_{\mathcal{A}}) : \Lambda^p(\C^d) \otimes \C^d \to \Lambda^{p+1}(\C^d) \otimes \C^d$ defined on basis elements by
+\begin{equation}
+\label{eq:koszul-def}
+K_p(T_{\mathcal{A}})\bigl((e_{i_1} \wedge \dots \wedge e_{i_p}) \otimes e_j\bigr)
+:= \sum_{a=1}^{d} (e_a \wedge e_{i_1} \wedge \dots \wedge e_{i_p}) \otimes (e_a \circ e_j)
+\end{equation}
+satisfies $\rank(K_p(u \otimes v \otimes w)) \le \binom{d - 1}{p}$ on every rank-$1$ tensor, yielding the unconditional lower bound
+\begin{equation}
+\label{eq:koszul-bound}
+\bR_{\C}(\mathcal{A}) \ge \left\lceil \frac{\rank_{\C}\bigl(K_p(T_{\mathcal{A}})\bigr)}{\binom{d - 1}{p}} \right\rceil.
+\end{equation}
+Crucially, whenever $T_{\mathcal{A}}$ has integer structure constants, $\rank_{\C}(K_p(T_{\mathcal{A}})) = \rank_{\Q}(K_p(T_{\mathcal{A}})) \ge \rank_{\F_q}(K_p(T_{\mathcal{A}}))$ for every prime $q$, enabling completely rigorous zero-float rank certification.
+\end{enumerate}
+
+In this work we establish three self-contained theorems resolving the exact rank and border-rank architecture of spin-factor Jordan algebras $J_D$ (Theorem~\ref{thm:spin-factor}), matrix Jordan algebras $\Sym_n$ (Theorem~\ref{thm:sym-n}), and classical Lie algebras $\so_n, \slg_3$ (Theorem~\ref{thm:lie}).
+
+\section{Complete Resolution of Spin-Factor Jordan Algebras \texorpdfstring{$J_D$}{J\_D}}
+\label{sec:spin-factor}
+
+For $D \ge 3$, the \emph{spin-factor Jordan algebra} $J_D = \K e_0 \oplus \K^{D-1}$ is the canonical formally real simple Jordan algebra of degree $2$ and dimension $D$, with commutative bilinear product
+\begin{equation}
+\label{eq:spin-mul}
+(x_0, \mathbf{x}) \circ (y_0, \mathbf{y}) = \bigl(x_0 y_0 + \mathbf{x} \cdot \mathbf{y},\; x_0 \mathbf{y} + y_0 \mathbf{x}\bigr),
+\end{equation}
+where $\mathbf{x} \cdot \mathbf{y} = \sum_{i=1}^{D-1} x_i y_i$. Its structure tensor $T_{J_D}$ is totally symmetric: it is the polarization of the cubic polynomial
+\begin{equation}
+\label{eq:spin-cubic}
+F_D(x_0, x_1, \dots, x_{D-1}) := x_0^3 + 3 x_0 \sum_{i=1}^{D-1} x_i^2.
+\end{equation}
+Note that $J_3 \cong \Sym_2$ via $(x_0, x_1, x_2) \mapsto \bigl(\begin{smallmatrix} x_0 + x_1 & x_2 \\ x_2 & x_0 - x_1 \end{smallmatrix}\bigr)$.
+
+\begin{theorem}[Exact Border Rank and Exact Tensor Rank of Spin Factors $J_D$]
+\label{thm:spin-factor}
+Let $D \ge 3$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item \textbf{Exact border rank $\bR = D + 1$:} Over $\Q$, $\R$, and $\C$, the spin-factor Jordan algebra $J_D$ has exact border rank and symmetric border rank
+\begin{equation}
+\label{eq:spin-br}
+\bR_{\C}(J_D) = \bR_{\R}(J_D) = \bR_{\Q}^{\mathrm{sym}}(J_D) = D + 1.
+\end{equation}
+Specifically, $\rank_{\C}(K_1(T_{J_D})) = D^2 - 1 = (D+1)(D-1)$, giving $\bR_{\C}(J_D) \ge D + 1$, and writing $S := \sum_{i=1}^{D-1} x_i$, the purely rational $(D+1)$-cube family over $\Q(\varepsilon)$
+\begin{equation}
+\label{eq:spin-rat-degen}
+F_{D,\varepsilon}(x) := \frac{1}{\varepsilon^2}\!\left[\sum_{i=1}^{D-1}(x_0 + \varepsilon x_i)^3 - \frac{(D - \varepsilon^2)^2}{D + 1 - \varepsilon^2}\!\left(x_0 + \frac{\varepsilon}{D - \varepsilon^2} S\right)^{\!3} + \frac{1}{D + 1 - \varepsilon^2}(x_0 - \varepsilon S)^3\right]
+\end{equation}
+satisfies $\lim_{\varepsilon \to 0} F_{D,\varepsilon}(x) = F_D(x)$ identically, with $O(\varepsilon)$ remainder.
+\item \textbf{Exact tensor rank $R = 2D - 2$:} Over every field $\K$ with $\operatorname{char}\K \neq 2$, $R_{\K}(J_D) \ge 2D - 2$. Moreover, over every field $\K$ admitting nonzero elements $\alpha_1, \dots, \alpha_{D-1} \in \K^\times$ with $\sum_{i=1}^{D-1} \alpha_i^2 = 1$---in particular $\K \in \{\Q, \R, \C\}$---we have the exact equality
+\begin{equation}
+\label{eq:spin-rank}
+R_{\Q}(J_D) = R_{\R}(J_D) = R_{\C}(J_D) = 2D - 2.
+\end{equation}
+\item \textbf{Unbounded factor-$2$ separation:} For all $D \ge 3$, $R_{\Q}(J_D) - \bR_{\C}(J_D) = D - 3$ (tight at $D = 3$, strictly positive for all $D \ge 4$) and
+\[
+\frac{R_{\Q}(J_D)}{\bR_{\C}(J_D)} = \frac{2D - 2}{D + 1} = 2 - \frac{4}{D + 1} \xrightarrow{\,D \to \infty\,} 2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) Lower bound.} Consider the Koszul $p = 1$ flattening $K_1(T_{J_D}) : \C^D \otimes \C^D \to \Lambda^2(\C^D) \otimes \C^D$. Its domain has dimension $D^2$. We show that $\dim \ker K_1(T_{J_D}) = 1$. Let $Z = \sum_{r,s=0}^{D-1} c_{rs}\, e_r \otimes e_s \in \ker K_1(T_{J_D})$. Expanding~\eqref{eq:koszul-def} for $p = 1$, the coefficient of $(e_a \wedge e_b) \otimes e_k$ ($0 \le a < b \le D-1$) in $K_1(T_{J_D})(Z)$ is
+\begin{equation}
+\label{eq:k1-ker}
+\sum_{s=0}^{D-1} \bigl(c_{bs}\, T_{a,s,k} - c_{as}\, T_{b,s,k}\bigr) = 0.
+\end{equation}
+Take $a = 0$, $b = i \ge 1$ in~\eqref{eq:k1-ker}:
+\begin{itemize}[leftmargin=1.5em]
+\item For $k = j \notin \{0, i\}$: $T_{0,s,j} = \delta_{s,j}$ and $T_{i,s,j} = 0$, giving $c_{ij} = 0$ for all distinct $i, j \ge 1$.
+\item For $k = i$: $T_{0,s,i} = \delta_{s,i}$ and $T_{i,s,i} = \delta_{s,0}$, giving $c_{ii} - c_{00} = 0$, i.e., $c_{ii} = c_{00}$ for all $i \ge 1$.
+\item For $k = 0$: $T_{0,s,0} = \delta_{s,0}$ and $T_{i,s,0} = \delta_{s,i}$, giving $c_{i0} - c_{0i} = 0$, i.e., $c_{i0} = c_{0i}$ for all $i \ge 1$.
+\end{itemize}
+Now take $1 \le a < b \le D-1$ and $k = b$ in~\eqref{eq:k1-ker}: $T_{a,s,b} = 0$ and $T_{b,s,b} = \delta_{s,0}$, giving $-c_{a0} = 0$ for all $a \ge 1$ (and symmetrically taking $k = a$ gives $c_{b0} = 0$ for all $b \ge 1$). Thus $c_{i0} = c_{0i} = 0$ for all $i \ge 1$, $c_{ij} = 0$ for all $i \neq j$, and $c_{00} = c_{11} = \dots = c_{D-1,D-1}$. Conversely, substituting $c_{rs} = \delta_{rs}$ into~\eqref{eq:k1-ker} yields $T_{a,b,k} - T_{b,a,k} = 0$ by commutativity of $J_D$. Hence $\ker K_1(T_{J_D}) = \mathrm{span}\{\sum_{r=0}^{D-1} e_r \otimes e_r\}$ is $1$-dimensional for every $D \ge 3$. By rank-nullity, $\rank_{\C}(K_1(T_{J_D})) = D^2 - 1$, and~\eqref{eq:koszul-bound} yields $\bR_{\C}(J_D) \ge \lceil (D^2 - 1)/(D - 1) \rceil = D + 1$.
+
+\textbf{(a) Upper bound.} Let $m := D - \varepsilon^2$, $\Delta := D + 1 - \varepsilon^2$, $b := 1/m$, $w_1 := -m^2/\Delta$, and $w_2 := 1/\Delta$. Expanding each cube in~\eqref{eq:spin-rat-degen} in powers of $\varepsilon$ gives:
+\begin{itemize}[leftmargin=1.5em]
+\item Coefficient of $x_0^3$ inside the bracket: $(D - 1) + w_1 + w_2 = \frac{(D-1)\Delta - m^2 + 1}{\Delta} = \frac{\varepsilon^2 \Delta}{\Delta} = \varepsilon^2$ (Lean \texttt{thm02}).
+\item Coefficient of $3\varepsilon x_0^2 S$: $1 + w_1 b - w_2 = \frac{\Delta - m - 1}{\Delta} = 0$ (Lean \texttt{thm03}).
+\item Coefficient of $3\varepsilon^2 x_0 S^2$: $w_1 b^2 + w_2 = \frac{-1 + 1}{\Delta} = 0$ (Lean \texttt{thm04}).
+\item Coefficient of $3\varepsilon^2 x_0 \sum_{i=1}^{D-1} x_i^2$: $1$.
+\end{itemize}
+Dividing by $\varepsilon^2$ yields $F_{D,\varepsilon}(x) = x_0^3 + 3x_0 \sum_{i=1}^{D-1} x_i^2 + \varepsilon\bigl(\sum_{i=1}^{D-1} x_i^3 + (w_1 b^3 - w_2) S^3\bigr)$, which converges to $F_D(x)$ as $\varepsilon \to 0$ using exactly $D + 1$ cubes over $\Q(\varepsilon)$. Polarizing $F_{D,\varepsilon}$ gives a $(D+1)$-term symmetric border-rank decomposition of $T_{J_D}$.
+
+\textbf{(b) Lower bound.} Let $T_{J_D} = \sum_{s=1}^{r} \ell_s \otimes u_s \otimes v_s$ be any exact rank-$r$ decomposition over $\K$. In matrix-pencil form,
+\[
+M(x_0, \mathbf{x}) := L_{(x_0, \mathbf{x})} = \begin{pmatrix} x_0 & \mathbf{x}^\top \\ \mathbf{x} & x_0 I_{D-1} \end{pmatrix} = \sum_{s=1}^{r} \ell_s(x_0, \mathbf{x})\, u_s v_s^\top.
+\]
+Restrict the linear forms $\ell_1, \dots, \ell_r$ to the $(D-1)$-dimensional hyperplane $H = \{x_0 = 0\}$. Their restrictions must span $H^*$: otherwise there exists $\mathbf{a} \in \K^{D-1} \setminus \{0\}$ with $\ell_s(0, \mathbf{a}) = 0$ for all $s$, forcing $M(0, \mathbf{a}) = e_0 \mathbf{a}^\top + \mathbf{a} e_0^\top = 0$, impossible. Relabeling so that $\ell_1|_H, \dots, \ell_{D-1}|_H$ form a basis of $H^*$, the $(D-1)\times (D-1)$ linear system $\ell_s(1, c_1, \dots, c_{D-1}) = 0$ ($1 \le s \le D-1$) has a unique solution $\mathbf{c} \in \K^{D-1}$. Evaluating the pencil at $(1, \mathbf{c})$ eliminates the first $D - 1$ rank-$1$ terms:
+\[
+M(1, \mathbf{c}) = \begin{pmatrix} 1 & \mathbf{c}^\top \\ \mathbf{c} & I_{D-1} \end{pmatrix} = \sum_{s=D}^{r} \ell_s(1, \mathbf{c})\, u_s v_s^\top.
+\]
+Because the trailing $(D-1)\times(D-1)$ principal submatrix of $M(1, \mathbf{c})$ is $I_{D-1}$, we have $\rank(M(1, \mathbf{c})) \ge D - 1$ for every $\mathbf{c} \in \K^{D-1}$. By subadditivity of matrix rank, $r - (D - 1) \ge D - 1$, hence $r \ge 2D - 2$.
+
+\textbf{(b) Upper bound over $\Q$.} Starting from the Pythagorean base $(\frac{3}{5})^2 + (\frac{4}{5})^2 = 1$ for $D = 3$, recursively replacing the last coordinate $\alpha_k$ by $(\frac{3}{5}\alpha_k, \frac{4}{5}\alpha_k)$ (Lean \texttt{thm06}--\texttt{thm07}) yields explicit nonzero rationals $\alpha_1, \dots, \alpha_{D-1} \in \Q^\times$ with $\sum_{i=1}^{D-1} \alpha_i^2 = 1$ for every $D \ge 3$. Computing the $2(D-1)$ symmetric products
+\[
+P_{i,\pm} := (\alpha_i x_0 \pm x_i)(\alpha_i y_0 \pm y_i) \qquad (i = 1, \dots, D-1)
+\]
+recovers $z_0 = \frac{1}{2}\sum_{i=1}^{D-1}(P_{i,+} + P_{i,-}) = (\sum \alpha_i^2) x_0 y_0 + \sum x_i y_i = x_0 y_0 + \mathbf{x}\cdot\mathbf{y}$ and $z_i = \frac{1}{2\alpha_i}(P_{i,+} - P_{i,-}) = x_0 y_i + x_i y_0$ identically over $\Q$ (Lean \texttt{thm08}, \texttt{cert03}). Part~\textbf{(c)} follows immediately (Lean \texttt{thm09}--\texttt{thm10}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_spin_factor_rank_vs_border_rank.png}
+\caption{\textbf{(a)} Exact rank $R_{\Q}(J_D) = 2D - 2$ versus exact border rank $\bR_{\C}(J_D) = D + 1$ across spin-factor dimensions $D = 3, \dots, 12$, showing exact tightness at $D = 3$ ($J_3 \cong \Sym_2$) and linear gap $D - 3$ for $D \ge 4$. \textbf{(b)} Exact ratio $R_{\Q}(J_D)/\bR_{\C}(J_D) = 2 - \frac{4}{D+1}$ converging monotonically to the factor-$2$ barrier.}
+\label{fig:spin-factor}
+\end{figure}
+
+\section{Matrix Jordan Algebras \texorpdfstring{$\Sym_n$}{Sym\_n}: Universal Strassen Ceiling and Koszul Breakthrough}
+\label{sec:sym-n}
+
+Let $\Sym_n$ denote the $d$-dimensional Jordan algebra of $n \times n$ symmetric matrices ($d = \binom{n+1}{2}$) under $X \circ Y := \frac{1}{2}(XY + YX)$, equipped with the positive-definite trace inner product $\langle X, Y \rangle = \tr(XY)$ for which every multiplication operator $L_X(Y) = X \circ Y$ is self-adjoint: $\langle L_X(Y), Z \rangle = \tr((X \circ Y)Z) = \langle Y, L_X(Z) \rangle$.
+
+\begin{theorem}[Strassen Ceiling on $\Sym_n$ and $\Sym_3$ Koszul Breakthrough]
+\label{thm:sym-n}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item \textbf{Universal commutative-trace Strassen ceiling:} Let $(\mathcal{A}, \circ)$ be any $d$-dimensional ($d \ge 1$) commutative algebra over a field $\K$ with $\operatorname{char}\K \neq 2$ (in particular $\K \in \{\R, \C\}$) equipped with a non-degenerate symmetric invariant bilinear form $\langle \cdot, \cdot \rangle$ (so $\langle X \circ Y, Z \rangle = \langle Y, X \circ Z \rangle$ for all $X, Y, Z \in \mathcal{A}$). For \emph{every} $A \in \mathcal{A}$ with $L_A$ invertible (hence $A \neq 0$) and all $B, C \in \mathcal{A}$,
+\begin{equation}
+\label{eq:univ-ker}
+\bigl[L_A^{-1}L_B,\, L_A^{-1}L_C\bigr](A) = 0,
+\end{equation}
+and the operator $K := L_A[L_A^{-1}L_B, L_A^{-1}L_C] = L_B L_A^{-1} L_C - L_C L_A^{-1} L_B$ is skew-adjoint with respect to $\langle \cdot, \cdot \rangle$. Consequently, the commutator rank $\rank([L_A^{-1}L_B, L_A^{-1}L_C]) = \rank(K)$ is unconditionally even and satisfies
+\begin{equation}
+\label{eq:strassen-ceiling}
+\rank\bigl([L_A^{-1}L_B,\, L_A^{-1}L_C]\bigr) \le \begin{cases} d - 1 & \text{if } d \text{ is odd}, \\ d - 2 & \text{if } d \text{ is even}, \end{cases}
+\end{equation}
+which unconditionally caps Strassen's bound~\eqref{eq:strassen} over $\C$ at $d + \lfloor (d - 1)/2 \rfloor$ (namely $\frac{3}{2}d - \frac{1}{2}$ for odd $d$, and $\frac{3}{2}d - 1$ for even $d$).
+\item \textbf{Identity-slice spectrum vs.\ broken-symmetry attainment on $\Sym_n$:} On $\Sym_n$ ($n \ge 2$, $d = \binom{n+1}{2}$):
+\begin{itemize}[leftmargin=1.5em]
+\item At the identity slice $A = I_n$, $[L_B, L_C](X) = \frac{1}{4}[[B, C], X] = \frac{1}{4}\ad_{[B,C]}(X)$, whose rank over all $B, C \in \Sym_n(\C)$ is at most $d - \lceil n/2 \rceil$ (attained for $n = 2, \dots, 7$ in \texttt{cert07}).
+\item Breaking the $I_n$-symmetry via the explicit rational diagonal slice $A = \diag(1, 2, \dots, n)$, tridiagonal $B_{ij} = \mathbf{1}_{|i-j|=1}$, and $C_{ij} = ij + (i-j)^2$ for $1 \le i, j \le n$ (equivalently $(i_0+1)(j_0+1)+(i_0-j_0)^2$ in $0$-based indexing) attains the exact universal Strassen ceiling~\eqref{eq:strassen-ceiling} for every $n \in \{2, 3, 4, 5, 6, 7\}$ (commutator ranks $2, 4, 8, 14, 20, 26$, strictly beating $A = I_n$ for all $n \ge 5$), certifying $\bR_{\C}(\Sym_n) \ge 4, 8, 14, 22, 31, 41$ (\texttt{cert08}).
+\end{itemize}
+\item \textbf{Breaking Strassen's ceiling at $\Sym_3$ via Koszul $p = 2$:} For $\Sym_3$ ($d = 6$, even), Strassen's universal ceiling~\eqref{eq:strassen-ceiling} is $6 + 4/2 = 8$. Exact rational Gaussian elimination over $\Q$ certifies $\rank_{\Q}(K_2(T_{\Sym_3})) = 84$ with rank-$1$ divisor $\binom{5}{2} = 10$ (\texttt{cert09}), proving
+\begin{equation}
+\label{eq:sym3-bounds}
+9 \le \bR_{\C}(\Sym_3) \le R_{\Q}(\Sym_3) \le 14,
+\end{equation}
+where the upper bound $14$ is certified by the explicit zero-denominator $14$-cube rational Waring identity for $4\tr(X^3)$ (Lean \texttt{thm14}, \texttt{cert10}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Because $\mathcal{A}$ is commutative, $L_C(A) = C \circ A = A \circ C = L_A(C)$, so $L_A^{-1}L_C(A) = C$, and likewise $L_A^{-1}L_B(A) = B$. Therefore
+\[
+\bigl[L_A^{-1}L_B,\, L_A^{-1}L_C\bigr](A) = L_A^{-1}L_B(C) - L_A^{-1}L_C(B) = L_A^{-1}(B \circ C - C \circ B) = 0
+\]
+(abstractly formalized in Lean \texttt{thm20}). Moreover, denoting the adjoint with respect to the non-degenerate symmetric form $\langle \cdot, \cdot \rangle$ by $(\cdot)^\top$, invariance gives $L_X^\top = L_X$ for all $X \in \mathcal{A}$ and hence $(L_A^{-1})^\top = L_A^{-1}$. Setting $K := L_A[L_A^{-1}L_B, L_A^{-1}L_C] = L_B L_A^{-1} L_C - L_C L_A^{-1} L_B$, we obtain
+\[
+K^\top = L_C^\top (L_A^{-1})^\top L_B^\top - L_B^\top (L_A^{-1})^\top L_C^\top = L_C L_A^{-1} L_B - L_B L_A^{-1} L_C = -K.
+\]
+Thus the bilinear form $(U, V) \mapsto \langle U, K V \rangle$ is alternating (since $\operatorname{char}\K \neq 2$), so its rank $\rank(K)$ is unconditionally even. Because $L_A$ is invertible, $\rank([L_A^{-1}L_B, L_A^{-1}L_C]) = \rank(K)$ is even, and since $A \neq 0$ lies in its kernel, its nullity is at least $1$ (and by parity at least $2$ whenever $d$ is even), proving~\eqref{eq:strassen-ceiling} for all invertible slices over $\K$.
+
+\textbf{(b)} At $A = I_n$, $L_A = \mathrm{id}$, and direct matrix expansion yields
+\[
+[L_B, L_C](X) = \frac{1}{4}\bigl(B(CX+XC) + (CX+XC)B - C(BX+XB) - (BX+XB)C\bigr) = \frac{1}{4}\bigl[[B,C], X\bigr].
+\]
+Let $K := [B, C] \in \so_n(\C)$. On the Zariski-dense open locus of regular semisimple elements in $\so_n(\C)$, $K$ is diagonalizable over $\C$ with eigenvalues consisting of $\lfloor n/2 \rfloor$ opposite pairs $\{\pm \lambda_r\}$ plus a single $0$ when $n$ is odd. On $\Sym_n(\C) \cong S^2(\C^n)$, the eigenvalues of $\ad_K$ are $\mu_p + \mu_q$ ($1 \le p \le q \le n$). Each opposite pair contributes a zero eigenvalue $\lambda_r + (-\lambda_r) = 0$, and an odd $n$ contributes $0 + 0 = 0$, giving $\dim\ker(\ad_K) \ge \lfloor n/2 \rfloor + (n \bmod 2) = \lceil n/2 \rceil$, so $\rank(\ad_K) \le d - \lceil n/2 \rceil$ on this dense open set and hence for all $K \in \so_n(\C)$ by Zariski lower semicontinuity of matrix rank. Exact pure-Fraction Gaussian elimination (\texttt{cert07}--\texttt{cert08}) verifies attainment of $d - \lceil n/2 \rceil$ at $A = I_n$ and attainment of the universal ceiling~\eqref{eq:strassen-ceiling} at $A = \diag(1, \dots, n)$ for $n = 2, \dots, 7$ (with strict improvement for all $n \ge 5$, Lean \texttt{thm12}).
+
+\textbf{(c)} Pure-Fraction Gaussian elimination over $\Q$ on the $120 \times 90$ integer Koszul matrix $K_2(T_{\Sym_3})$ gives $\rank_{\Q}(K_2(T_{\Sym_3})) = 84$, confirmed independently modulo primes $1000003$ and $1000033$ (\texttt{cert09}); hence $\bR_{\C}(\Sym_3) \ge \lceil 84/10 \rceil = 9$ (Lean \texttt{thm13}). For $X = \bigl(\begin{smallmatrix} a & d & e \\ d & b & f \\ e & f & c \end{smallmatrix}\bigr)$, the exact polynomial identity
+\begin{align*}
+4\tr(X^3) &= 2\bigl[(a+b+d)^3 + (a+b-d)^3 + (a+c+e)^3 + (a+c-e)^3\bigr] \\
+&\quad + 2\bigl[(b+c+f)^3 + (b+c-f)^3\bigr] \\
+&\quad + (d+e+f)^3 + (d-e-f)^3 + (-d+e-f)^3 + (-d-e+f)^3 \\
+&\quad - 3(a+b+c)^3 + (a-b-c)^3 + (-a+b-c)^3 + (-a-b+c)^3
+\end{align*}
+is formally proved over $\Z$ in Lean (\texttt{thm14}) and certified on $20$ rational matrices (\texttt{cert10}), establishing $R_{\Q}(\Sym_3) \le 14$ upon polarization.
+\end{proof}
+
+\begin{remark}
+While Theorem~\ref{thm:sym-n}(c) establishes the exact rational Waring bound $R_{\Q}(\Sym_3) \le 14$, numerical BFGS optimization finds a $10$-cube real Waring approximation of $\tr(X^3)$ to residual $2.4 \times 10^{-14}$ (with $9$ of $10$ matrices of rank $2$), suggesting that $R_{\R}^{\mathrm{sym}}(\Sym_3)$ may be as low as $10$. Narrowing~\eqref{eq:sym3-bounds} to determine exact $\bR_{\C}(\Sym_3) \in \{9, \dots, 14\}$ (conjecturally $9$ or $10$) and $R_{\Q}(\Sym_3)$ remains an intriguing open question.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_sym_n_strassen_ceiling_and_koszul.png}
+\caption{\textbf{(a)} Exact Strassen commutator rank on $\Sym_n$ ($n = 2, \dots, 7$): the identity slice $A = I_n$ saturates at $d - \lceil n/2 \rceil$, whereas the broken-symmetry diagonal slice $A = \diag(1, \dots, n)$ attains the universal commutative-trace even ceiling ($d-1$ for odd $d$, $d-2$ for even $d$). \textbf{(b)} Resulting border-rank lower bounds on $\Sym_n$ and the Koszul $p = 2$ breakthrough $\bR_{\C}(\Sym_3) \ge 9$ strictly exceeding Strassen's universal wall $8$.}
+\label{fig:sym-n}
+\end{figure}
+
+\section{Classical Lie Algebras \texorpdfstring{$\so_n$ and $\slg_3$}{so\_n and sl\_3}: Strassen Blindness and Multi-Degree Koszul Escalation}
+\label{sec:lie}
+
+For any Lie algebra $(\mathfrak{g}, [\cdot, \cdot])$ of dimension $\dim \mathfrak{g} \ge 1$, every left-multiplication slice $L_X = \ad_X$ satisfies $\ad_X(X) = [X, X] = 0$, so \emph{no} left or right slice is invertible and Strassen's commutator bound~\eqref{eq:strassen} is universally inapplicable in the first two tensor modes. (Moreover, on any semisimple or metric Lie algebra such as $\so_n$ or $\slg_n$, every third-mode slice $\alpha([\cdot, \cdot]) = \kappa(\ad_Z(\cdot), \cdot)$ is likewise singular via the Killing form $\kappa$, whereas non-semisimple Frobenius Lie algebras can admit invertible third-mode slices.) Koszul flattenings~\eqref{eq:koszul-bound} require no invertible slice and yield sharp multi-degree escalations.
+
+\begin{theorem}[Koszul Bounds and Algorithms for Classical Lie Algebras]
+\label{thm:lie}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item \textbf{Universal Strassen blindness:} For every finite-dimensional Lie algebra $\mathfrak{g}$ with $\dim \mathfrak{g} \ge 1$ and every $X \in \mathfrak{g}$, $\det(\ad_X) = 0$ (\texttt{cert15}).
+\item \textbf{Tight resolution of $\so_3$:} The $3$-dimensional Lie algebra $\so_3$ (cross product $u \times v$) satisfies the exact equality
+\begin{equation}
+\label{eq:so3-exact}
+\bR_{\C}(\so_3) = R_{\Q}(\so_3) = 5.
+\end{equation}
+The lower bound follows from $\rank_{\Q}(K_1(T_{\so_3})) = 9$ (divisor $2$, \texttt{cert11}); the upper bound is attained over $\Z$ by the five $\{0,\pm 1\}$ bilinear products
+\begin{align*}
+P_1 &= u_1 v_2, & P_2 &= u_2 v_1, & P_3 &= u_3(v_1 + v_2 + v_3), \\
+P_4 &= (u_1 + u_2 + u_3)v_3, & P_5 &= (u_2 + u_3)(v_1 + v_3),
+\end{align*}
+recovering $u \times v = (P_5 - P_2 - P_3,\; P_5 - P_2 - P_4,\; P_1 - P_2)$ identically (Lean \texttt{thm15}).
+\item \textbf{Exact Koszul escalation on $\so_4, \so_5, \slg_3$:} Exact zero-float rank certification (over $\Q$ and modulo independent primes $1000003$ and $1000033$, \texttt{cert12}--\texttt{cert14}, \texttt{cert16}) establishes:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{$\so_4$ ($\dim = 6$):} $\rank_{\Q}(K_1) = 36$ (divisor $5$) and $\rank(K_2) = 78$ (divisor $10$) yield $8 \le \bR_{\C}(\so_4) \le R_{\Q}(\so_4) \le 10$, where $10$ is attained via the self-dual/anti-self-dual split $\so_4 \cong \so_3 \oplus \so_3$.
+\item \textbf{$\so_5$ ($\dim = 10$):} $K_1$ yields $\rank = 100$ (divisor $9 \implies \ge 12$), whereas $K_2$ escalates to $\rank = 449$ (divisor $36$), proving $\bR_{\C}(\so_5) \ge 13$.
+\item \textbf{$\slg_3$ ($\dim = 8$):} Koszul flattenings exhibit a strict three-tier staircase:
+\[
+p = 1:\ \tfrac{64}{7} \implies \bR \ge 10, \quad
+p = 2:\ \tfrac{223}{21} \implies \bR \ge 11, \quad
+p = 3:\ \tfrac{440}{35} \implies \bR_{\C}(\slg_3) \ge 13,
+\]
+paired with an explicit $25$-product rational algorithm decomposing $[\cdot,\cdot]_{\slg_3}$ into three root $\slg_2$ triples ($3 \times 5 = 15$ products) plus two $3$-dimensional root cross-products ($2 \times 5 = 10$ products).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~\textbf{(a)} follows from $[X, X] = 0$. For~\textbf{(b)}, expanding $P_5 - P_2 - P_3 = (u_2 v_1 + u_2 v_3 + u_3 v_1 + u_3 v_3) - u_2 v_1 - (u_3 v_1 + u_3 v_2 + u_3 v_3) = u_2 v_3 - u_3 v_2$, and similarly $P_5 - P_2 - P_4 = u_3 v_1 - u_1 v_3$ and $P_1 - P_2 = u_1 v_2 - u_2 v_1$, verifies the $5$-product algorithm identically over $\Z$ (Lean \texttt{thm15}), matching $\rank_{\Q}(K_1(T_{\so_3})) = 9$ (Lean \texttt{thm16}).
+
+For~\textbf{(c)}, the integer structure tensors of $\so_4$, $\so_5$, and $\slg_3$ (in Chevalley basis) give exact Koszul matrices whose ranks modulo distinct primes $1000003$ and $1000033$ (and over $\Q$ for $K_1(\so_4)$) certify $\rank_{\C} \ge \rank_{\F_q}$ unconditionally (\texttt{cert12}--\texttt{cert14}, Lean \texttt{thm17}--\texttt{thm19}). For $\so_4$, letting $E_{ij} := e_{ij} - e_{ji}$ denote the standard skew-symmetric basis matrices ($0 \le i < j \le 3$), the self-dual basis $P_1 = \frac{1}{2}(E_{01}+E_{23})$, $P_2 = \frac{1}{2}(E_{12}+E_{03})$, $P_3 = \frac{1}{2}(E_{02}-E_{13})$ and anti-self-dual basis $Q_1 = \frac{1}{2}(E_{01}-E_{23})$, $Q_2 = \frac{1}{2}(E_{12}-E_{03})$, $Q_3 = \frac{1}{2}(E_{02}+E_{13})$ satisfy $[P_i, Q_j] = 0$ and two independent cross-product laws, giving $5 + 5 = 10$ rational products (\texttt{cert12}). For $\slg_3$, writing Cartan eigenvalues $\alpha_1(h) = 2h_1 - h_2$, $\alpha_2(h) = -h_1 + 2h_2$, $\alpha_3(h) = h_1 + h_2$, each root $\slg_2$ triple $(\alpha_k(h), e_{+k}, e_{-k})$ reduces under $(h, e, -f)$ to a $3$D cross-product ($5$ products each, $15$ total), and the six remaining off-diagonal root-root brackets partition cleanly into two $3$D cross-products $(e_{01}, e_{12}, e_{20}) \times (f_{01}, f_{12}, f_{20})$ and $(e_{10}, e_{02}, e_{21}) \times (f_{10}, f_{02}, f_{21})$ ($5$ products each, $10$ total), recovering $[X, Y]$ identically in $25$ rational products (\texttt{cert16}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_lie_koszul_staircase_and_symmetrization.png}
+\caption{\textbf{(a)} Multi-degree Koszul border-rank escalation on classical Lie algebras $\so_3, \so_4, \so_5, \slg_3$, where Strassen's equations are universally blind. \textbf{(b)} Complete $3\times 3$ matrix algebra complexity landscape comparing $\so_3$, $\Sym_3$, $\slg_3$, and associative $M_3$ (Koszul lower bound $15$~\cite{LandsbergOttaviani2015}, Laderman upper bound $23$~\cite{Laderman1976}).}
+\label{fig:lie-landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Summary of certified border-rank lower bounds, exact rational rank upper bounds, and verification artifacts across Theorems~\ref{thm:spin-factor}--\ref{thm:lie}.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Algebra} & \textbf{Dim $d$} & \textbf{Strassen Ceiling} & \textbf{Best Koszul LB} & \textbf{Certified Rank $R_{\Q}$} & \textbf{Certificate} \\
+\midrule
+Spin factor $J_D$ ($D \ge 3$) & $D$ & --- & $\bR = D + 1$ ($K_1$: $D^2 - 1$) & $R_{\Q} = 2D - 2$ (exact!) & \texttt{cert01}--\texttt{cert05} \\
+$\Sym_2 \cong J_3$ & $3$ & $4$ (rk $2$) & $\bR = 4$ ($K_1$: $8/2$) & $R_{\Q} = 4$ (exact!) & \texttt{cert01}, \texttt{cert08} \\
+$\Sym_3$ & $6$ & $8$ (rk $4$) & $\bR \ge 9$ ($K_2$: $84/10$) & $R_{\Q} \le 14$ (14-cube) & \texttt{cert08}--\texttt{cert10} \\
+$\Sym_4, \Sym_5, \Sym_6, \Sym_7$ & $10,15,21,28$ & $14, 22, 31, 41$ & --- & --- & \texttt{cert07}--\texttt{cert08} \\
+$\so_3$ & $3$ & Blind ($\ad_X$ sing.) & $\bR = 5$ ($K_1$: $9/2$) & $R_{\Q} = 5$ (exact!) & \texttt{cert11}, \texttt{cert15} \\
+$\so_4 \cong \so_3 \oplus \so_3$ & $6$ & Blind ($\ad_X$ sing.) & $\bR \ge 8$ ($K_1$: $36/5$, $K_2$: $78/10$) & $R_{\Q} \le 10$ (split) & \texttt{cert12}, \texttt{cert15} \\
+$\so_5$ & $10$ & Blind ($\ad_X$ sing.) & $\bR \ge 13$ ($K_2$: $449/36$) & --- & \texttt{cert13}, \texttt{cert15} \\
+$\slg_3$ & $8$ & Blind ($\ad_X$ sing.) & $\bR \ge 13$ ($K_3$: $440/35$) & $R_{\Q} \le 25$ (5-cross) & \texttt{cert14}--\texttt{cert16} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Formal Verification and Reproducibility}
+\label{sec:verification}
+
+All algebraic identities and rank bounds are verified by a two-layer zero-trust stack:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Lean~4.36.0 (\texttt{lean/JordanSpinFactorLieBorderRank.lean}):} $20$ constructive theorems (\texttt{thm01}--\texttt{thm20}) compiled under \texttt{lean -DwarningAsError=true} with zero external dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero custom axioms, certifying the rational $(D+1)$-cube border-rank cancellations, recursive Pythagorean splitting, substitution arithmetic, the $\Sym_n$ Strassen ceiling and $n \ge 5$ diagonal-slice superiority, the $14$-cube $\Sym_3$ Waring identity, the $\{0,\pm 1\}$ $5$-product $\so_3$ algorithm, all Koszul ceiling inequalities, and the abstract commutative Strassen kernel theorem.
+\item \textbf{Zero-Float Python Verifier:} The pure standard-library verifier \path{verification/verify_jordan_lie_border_rank.py} (\texttt{int}/\texttt{Fraction}, AST-audited for zero floating-point literals, zero \texttt{/}, zero \texttt{**}, and zero \texttt{limit\_denominator}) generates $16$ deterministic SHA-256 certificates with \texttt{MANIFEST.json} SHA-256 digest
+\begin{center}
+\small\texttt{2afa9455de5696c8e19f6ded85d021fe7c1386a8778594807bcf81e526cf1589}
+\end{center}
+cross-checked by $56$ adversarial unit tests (\texttt{tests/test\_adversarial.py}).
+\end{enumerate}
+
+\paragraph{AI Assistance Disclosure.}
+Manuscript drafting, symbolic exploration, Lean~4 formalization, zero-float verification scripting, and adversarial test construction were carried out by the author using Google Antigravity, with every mathematical result independently verified by Lean~4.36.0 and exact rational/modular certificates.
+
+\begin{thebibliography}{9}
+\bibitem{BCS1997}
+P. B\"urgisser, M. Clausen, and M.~A. Shokrollahi, \emph{Algebraic Complexity Theory}, Grundlehren der mathematischen Wissenschaften~\textbf{315}, Springer, Berlin, 1997.
+
+\bibitem{Laderman1976}
+J.~D. Laderman, \emph{A noncommutative algorithm for multiplying $3 \times 3$ matrices using $23$ multiplications}, Bull.~Amer.~Math.~Soc.~\textbf{82} (1976), 126--128.
+
+\bibitem{Landsberg2012}
+J.~M. Landsberg, \emph{Tensors: Geometry and Applications}, Graduate Studies in Mathematics~\textbf{128}, American Mathematical Society, Providence, RI, 2012.
+
+\bibitem{LandsbergOttaviani2013}
+J.~M. Landsberg and G. Ottaviani, \emph{Equations for secant varieties of Veronese and other varieties}, Ann.~Mat.~Pura~Appl.~\textbf{192} (2013), 569--606.
+
+\bibitem{LandsbergOttaviani2015}
+J.~M. Landsberg and G. Ottaviani, \emph{New lower bounds for the border rank of matrix multiplication}, Theory Comput.~\textbf{11} (2015), 285--298.
+
+\bibitem{Strassen1969}
+V. Strassen, \emph{Gaussian elimination is not optimal}, Numer.~Math.~\textbf{13} (1969), 354--356.
+
+\bibitem{Strassen1983}
+V. Strassen, \emph{Rank and optimal computation of generic tensors}, Linear Algebra Appl.~\textbf{52--53} (1983), 645--685.
+\end{thebibliography}
+
+\end{document}
